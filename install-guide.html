@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>doT 公司雲腦 — 安裝指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Serif+TC:wght@300..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf6f0;
+    --paper-2: #f3ede2;
+    --ink: #1a1815;
+    --ink-soft: #4a463f;
+    --ink-mute: #807a70;
+    --rule: #d9d0bf;
+    --accent: #2d4a3e;
+    --accent-soft: #4a6b5e;
+    --warn: #b85c2e;
+    --code-bg: #efe7d6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Newsreader", "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 1px 1px, rgba(26, 24, 21, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 56px 96px;
+    position: relative;
+  }
+
+  /* Header */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  h1 {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  .subtitle {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  /* Intro */
+  .intro {
+    margin-bottom: 56px;
+  }
+
+  .intro p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .intro p + p {
+    margin-top: 16px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 56px;
+  }
+
+  h2 {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  h2 .roman {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  h3 {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--ink);
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: var(--ink-soft);
+  }
+
+  p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  em {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-style: italic;
+    color: var(--accent);
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  /* Step list */
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 24px 0;
+  }
+
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 56px;
+    padding-bottom: 28px;
+    margin-bottom: 0;
+  }
+
+  ol.steps > li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 300;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  ol.steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 36px;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  ol.steps li p {
+    margin-bottom: 8px;
+  }
+
+  /* UI labels */
+  .ui-label {
+    font-family: "Newsreader", serif;
+    background: var(--code-bg);
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 0.92em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* Inline code */
+  code {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    background: var(--code-bg);
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 0.88em;
+    color: var(--ink);
+  }
+
+  /* Callouts */
+  .callout {
+    background: var(--paper-2);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px 16px 22px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .callout.warn {
+    border-left-color: var(--warn);
+  }
+
+  .callout .label {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: block;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  .callout.warn .label {
+    color: var(--warn);
+  }
+
+  .callout p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.95em;
+    line-height: 1.65;
+  }
+
+  .callout p + p {
+    margin-top: 8px;
+  }
+
+  /* Platform tabs */
+  .platform-fork {
+    margin: 24px 0;
+  }
+
+  .platform-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0;
+  }
+
+  .platform-tabs input[type="radio"] {
+    display: none;
+  }
+
+  .platform-tabs label {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    padding: 10px 24px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  .platform-tabs label:hover {
+    color: var(--ink-soft);
+  }
+
+  .platform-tabs input[type="radio"]:checked + label {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .platform-panel {
+    display: none;
+    padding-top: 24px;
+  }
+
+  #tab-claude:checked ~ .panels .panel-claude,
+  #tab-chatgpt:checked ~ .panels .panel-chatgpt {
+    display: block;
+  }
+
+  /* Two-column comparison */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    margin: 20px 0;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .compare > div {
+    background: var(--paper);
+    padding: 20px 22px;
+  }
+
+  .compare h4 {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  .compare p {
+    margin: 0;
+    font-size: 0.92em;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* Troubleshoot list */
+  dl.troubleshoot {
+    margin: 20px 0;
+  }
+
+  dl.troubleshoot dt {
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--ink);
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  dl.troubleshoot dt:first-child {
+    margin-top: 0;
+  }
+
+  dl.troubleshoot dd {
+    color: var(--ink-soft);
+    margin-left: 0;
+    margin-bottom: 4px;
+  }
+
+  /* Footer */
+  .colophon {
+    border-top: 1px solid var(--rule);
+    padding-top: 28px;
+    margin-top: 64px;
+    color: var(--ink-mute);
+    font-size: 14px;
+    line-height: 1.7;
+    font-style: italic;
+    font-family: "Fraunces", "Noto Serif TC", serif;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  .colophon strong {
+    font-style: normal;
+    color: var(--ink-soft);
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    html, body { font-size: 16px; }
+    .page { padding: 48px 24px 64px; }
+    h1 { font-size: 36px; }
+    .subtitle { font-size: 17px; }
+    .intro p { font-size: 17px; }
+    h2 { font-size: 24px; gap: 10px; }
+    h2 .roman { font-size: 15px; }
+    ol.steps > li { padding-left: 44px; }
+    ol.steps > li::before { font-size: 19px; }
+    .compare { grid-template-columns: 1fr; }
+    .platform-tabs label { padding: 10px 16px; font-size: 15px; }
+  }
+
+  /* Print */
+  @media print {
+    body { background-image: none; background: white; }
+    .page { max-width: none; padding: 32px; }
+    section { page-break-inside: avoid; }
+    h2, h3 { page-break-after: avoid; }
+    .callout { page-break-inside: avoid; }
+    .platform-tabs { display: none; }
+    .platform-panel { display: block !important; }
+    .platform-panel::before {
+      content: attr(data-print-label);
+      display: block;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-variation-settings: "SOFT" 50, "WONK" 1;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">doT &amp; associates · 公司雲腦</div>
+    <h1>安裝指南</h1>
+    <div class="subtitle">給 doT 每一位同事的第一次連接</div>
+  </header>
+
+  <div class="intro">
+    <p>doT 公司雲腦是公司的共同記憶系統。工作上遇到的重點、想留住的決定、跟客戶聊過的細節 — 存進去之後，隨時用自然的中文就能找回來，也能讓同事看到你的進度。</p>
+    <p>這份指南帶你完成第一次連接，大概五分鐘就好。</p>
+  </div>
+
+  <!-- I. 需要準備 -->
+  <section>
+    <h2><span class="roman">I.</span>需要準備</h2>
+    <p>只需要一樣東西：<strong>一個你收得到信的電子信箱</strong>。</p>
+
+    <div class="callout warn">
+      <span class="label">請先讀這段</span>
+      <p>目前 <code>studiodot.com.tw</code> 的收信功能還在修復中，暫時<strong>無法收到驗證信</strong>。請先改用你個人的 Gmail 或其他日常信箱。</p>
+      <p>你填的這個信箱<strong>會永久成為你在公司雲腦裡的身分</strong> — 日後換信箱就等於變成一個全新的人，之前存的東西會跟著舊身分走。所以請選一個你長期穩定在用的信箱。</p>
+    </div>
+
+    <p>不確定該用哪個信箱？先問 Bek，他會幫你一起想清楚再開始。</p>
+
+    <div class="callout">
+      <span class="label">兩邊都要裝</span>
+      <p>公司雲腦可以同時接在多個 AI 助手上。doT 目前使用兩個 AI 助手平台，<strong>兩邊都要各連一次</strong>，但用的<strong>必須是同一個信箱</strong> — 這樣不管你在哪邊存東西，身分都是同一個人，資料互通。</p>
+    </div>
+  </section>
+
+  <!-- II. 連接 -->
+  <section>
+    <h2><span class="roman">II.</span>連接「doT 公司雲腦」</h2>
+    <p>兩個平台的操作步驟略有不同。請點選你正在使用的 AI 助手：</p>
+
+    <div class="platform-fork">
+      <input type="radio" name="platform" id="tab-claude" checked>
+      <input type="radio" name="platform" id="tab-chatgpt">
+
+      <div class="platform-tabs">
+        <label for="tab-claude">Claude</label>
+        <label for="tab-chatgpt">ChatGPT</label>
+      </div>
+
+      <div class="panels">
+        <!-- Claude flow -->
+        <div class="platform-panel panel-claude" data-print-label="▸ Claude">
+          <ol class="steps">
+            <li>
+              <p>打開 Claude，點左下角的<strong>頭像</strong>，選擇<span class="ui-label">「Settings」</span>（設定）。</p>
+            </li>
+            <li>
+              <p>在設定畫面左側找到<span class="ui-label">「Connectors」</span>（連接器），點進去。</p>
+            </li>
+            <li>
+              <p>在列表裡找到<strong>「doT 公司雲腦」</strong>。Bek 已經在公司層級設定好了，所有同事都會看到。按旁邊的<span class="ui-label">「Connect」</span>。</p>
+            </li>
+            <li>
+              <p>畫面會請你<strong>輸入電子信箱</strong>。填入你準備好的那個信箱，送出。</p>
+            </li>
+            <li>
+              <p>去信箱收信。你會收到一封含有<strong>一次性登入連結</strong>的信 — 點裡面的按鈕就好。</p>
+              <div class="callout">
+                <span class="label">關於這封信</span>
+                <p>連結只能用一次，而且有時效 — 收到後請在幾分鐘內點掉。過期了就回到第三步重新按<span class="ui-label">「Connect」</span>，會再寄一封新的。</p>
+              </div>
+            </li>
+            <li>
+              <p>點完連結後，畫面會跳回 Claude。看到狀態顯示<span class="ui-label">「Connected」</span>（已連接）就成功了。</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- ChatGPT flow -->
+        <div class="platform-panel panel-chatgpt" data-print-label="▸ ChatGPT">
+          <ol class="steps">
+            <li>
+              <p>打開 ChatGPT，點右上角的<strong>頭像</strong>，選擇<span class="ui-label">「Settings」</span>（設定）。</p>
+            </li>
+            <li>
+              <p>在設定畫面中找到<span class="ui-label">「Connected apps」</span>（已連接的應用程式），點進去。</p>
+            </li>
+            <li>
+              <p>在列表裡找到<strong>「doT 公司雲腦」</strong>。Bek 已經在公司層級設定好了，所有同事都會看到。按<span class="ui-label">「Connect」</span>。</p>
+            </li>
+            <li>
+              <p>畫面會請你<strong>輸入電子信箱</strong>。填入你準備好的那個信箱（<strong>跟 Claude 那邊用同一個</strong>），送出。</p>
+            </li>
+            <li>
+              <p>去信箱收信。一樣會收到一封含有<strong>一次性登入連結</strong>的信 — 點裡面的按鈕。</p>
+              <div class="callout">
+                <span class="label">關於這封信</span>
+                <p>連結只能用一次，而且有時效 — 收到後請在幾分鐘內點掉。過期了就回到第三步重按<span class="ui-label">「Connect」</span>，會再寄一封。</p>
+              </div>
+            </li>
+            <li>
+              <p>點完連結後，畫面會跳回 ChatGPT。看到<span class="ui-label">「Connected」</span>（已連接）的狀態就成功了。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="label">記得兩邊都要連</span>
+      <p>連完一邊之後，請切到另一個 AI 助手，用<strong>同一個信箱</strong>再做一次。兩邊連好之後，不管你在哪邊存東西，都會匯入同一個公司雲腦。</p>
+    </div>
+  </section>
+
+  <!-- III. 第一次試用 -->
+  <section>
+    <h2><span class="roman">III.</span>試一下：存東西、找東西</h2>
+    <p>連接完成後，在任一個 AI 助手開一個新對話來測試：</p>
+
+    <ol class="steps">
+      <li>
+        <p>對 AI 助手說：</p>
+        <p><em>「幫我記住：今天完成了公司雲腦的安裝。」</em></p>
+        <p>AI 助手會確認已經幫你存好 — 沒有特別說的話，會存到你的<strong>個人空間</strong>（只有你自己看得到）。</p>
+      </li>
+      <li>
+        <p>接著問：</p>
+        <p><em>「我剛剛請你記什麼？」</em></p>
+        <p>如果它把剛才那句話找回來了，就代表一切正常。</p>
+      </li>
+    </ol>
+
+    <p>如果你兩邊都裝好了，可以試試在一邊存、到另一邊找 — 應該也找得到，因為背後是同一個公司雲腦。</p>
+  </section>
+
+  <!-- IV. 個人空間 vs 公司空間 -->
+  <section>
+    <h2><span class="roman">IV.</span>個人空間和公司空間</h2>
+    <p>每次存東西的時候，你可以選擇要放在哪邊：</p>
+
+    <div class="compare">
+      <div>
+        <h4>個人空間</h4>
+        <p>只有你自己找得到 — 任何其他人都看不到，包括 Hide。私人的筆記、還沒成形的想法、個人的待辦事項都適合放這裡。</p>
+        <p style="margin-top: 8px;"><strong>這是預設</strong>：沒有特別指定的話，就會存到個人空間。</p>
+      </div>
+      <div>
+        <h4>公司空間</h4>
+        <p>全公司的同事都能搜尋到。案子的進度、跟客戶溝通的結論、工作日誌等等，適合放這裡讓團隊掌握狀況。</p>
+        <p style="margin-top: 8px;">存的時候跟 AI 助手說<em>「存到公司」</em>或<em>「給大家看」</em>就好。</p>
+      </div>
+    </div>
+
+    <p>不確定該存哪邊的時候，直接問 AI 助手：<em>「這個要存個人還是公司？」</em> — 它會跟你確認。</p>
+  </section>
+
+  <!-- V. 遇到狀況 -->
+  <section>
+    <h2><span class="roman">V.</span>遇到狀況</h2>
+    <dl class="troubleshoot">
+      <dt>沒收到信怎麼辦？</dt>
+      <dd>先看一下垃圾信件夾。如果還是沒有，等一兩分鐘後回到 AI 助手重新按一次<span class="ui-label">「Connect」</span>，會再寄一封。</dd>
+
+      <dt>點了連結卻顯示「已過期」？</dt>
+      <dd>正常的 — 連結有時效。回到 AI 助手重按<span class="ui-label">「Connect」</span>，用新收到的連結就好。</dd>
+
+      <dt>發現填錯信箱了</dt>
+      <dd><strong>趕快告訴 Bek。</strong>還沒存太多東西之前，他可以幫你重設身分、換成正確的信箱。拖越久越難處理。</dd>
+
+      <dt>兩邊用了不同的信箱</dt>
+      <dd>這會讓系統當成兩個不同的人。請告訴 Bek，他會幫你統一成同一個信箱。</dd>
+
+      <dt>找不到「doT 公司雲腦」這個項目？</dt>
+      <dd>跟 Bek 說一聲。可能是公司端的設定需要重新推送。</dd>
+    </dl>
+  </section>
+
+  <div class="colophon">
+    <p>任何問題、任何卡住的地方 — 找 <strong>Bek（蔡奇峯）</strong>。</p>
+    <p>也可以直接問 AI 助手：<em>「我可以怎麼用你」「教我怎麼存」「教我怎麼找」</em>。它本身就能教你怎麼用。</p>
+  </div>
+
+</div>
+</body>
+</html>
