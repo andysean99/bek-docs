@@ -495,28 +495,50 @@
 
         <!-- ChatGPT flow -->
         <div class="platform-panel panel-chatgpt" data-print-label="▸ ChatGPT">
+          <div class="callout warn">
+            <span class="label">先確認兩件事</span>
+            <p>ChatGPT 這邊需要<strong>付費方案</strong>（Plus、Pro、Business、Enterprise 或 Edu），而且只能在<strong>電腦版網頁</strong> <code>chatgpt.com</code> 操作，手機 App 不行。</p>
+          </div>
           <ol class="steps">
             <li>
-              <p>打開 ChatGPT，點右上角的<strong>頭像</strong>，選擇<span class="ui-label">「Settings」</span>（設定）。</p>
+              <p>打開 ChatGPT，點頭像 → <span class="ui-label">「Settings」</span>（設定）→ 左側找到 <span class="ui-label">「Connectors」</span>（連接器，介面上可能寫成「Apps」／應用程式）。</p>
             </li>
             <li>
-              <p>在設定畫面中找到<span class="ui-label">「Connected apps」</span>（已連接的應用程式），點進去。</p>
-            </li>
-            <li>
-              <p>在列表裡找到<strong>「doT 公司雲腦」</strong>。Bek 已經在公司層級設定好了，所有同事都會看到。按<span class="ui-label">「Connect」</span>。</p>
-            </li>
-            <li>
-              <p>畫面會請你<strong>輸入電子信箱</strong>。填入你準備好的那個信箱（<strong>跟 Claude 那邊用同一個</strong>），送出。</p>
-            </li>
-            <li>
-              <p>去信箱收信。一樣會收到一封含有<strong>一次性登入連結</strong>的信 — 點裡面的按鈕。</p>
+              <p>拉到最下面點 <span class="ui-label">「Advanced」</span>（進階），把 <span class="ui-label">「Developer mode」</span>（開發者模式）打開。這個只要做一次。</p>
               <div class="callout">
-                <span class="label">關於這封信</span>
-                <p>連結只能用一次，而且有時效 — 收到後請在幾分鐘內點掉。過期了就回到第三步重按<span class="ui-label">「Connect」</span>，會再寄一封。</p>
+                <span class="label">為什麼要開這個</span>
+                <p>打開開發者模式會關掉 ChatGPT 內建的記憶功能。這沒關係 — 公司雲腦本來就是要取代它，而且雲腦的記憶是跨平台共用的，比內建的更好用。</p>
               </div>
             </li>
             <li>
-              <p>點完連結後，畫面會跳回 ChatGPT。看到<span class="ui-label">「Connected」</span>（已連接）的狀態就成功了。</p>
+              <p>回到 <span class="ui-label">「Connectors」</span>，點 <span class="ui-label">「Create」</span>（建立），填入：</p>
+              <ul>
+                <li><strong>Name（名稱）：</strong>doT 公司雲腦</li>
+                <li><strong>MCP server URL（伺服器網址）：</strong><code>https://psblglyzkaaumfegugxb.supabase.co/functions/v1/open-brain-mcp</code></li>
+                <li><strong>Authentication（驗證方式）：</strong>選 <span class="ui-label">「OAuth」</span>。</li>
+              </ul>
+              <p>填好按 <span class="ui-label">「Create」</span>。</p>
+              <div class="callout">
+                <span class="label">跟 Claude 不一樣的地方</span>
+                <p>Claude 那邊 Bek 已經幫大家設好，列表裡直接看得到；ChatGPT 這邊<strong>每個人要自己手動新增一次</strong>，並貼上上面那串網址。</p>
+              </div>
+            </li>
+            <li>
+              <p>按下去之後，畫面會請你<strong>輸入電子信箱</strong>。填跟 <strong>Claude 那邊同一個</strong>信箱，送出。</p>
+            </li>
+            <li>
+              <p>去信箱收信，點裡面的<strong>一次性登入連結</strong>。</p>
+              <div class="callout">
+                <span class="label">關於這封信</span>
+                <p>連結只能用一次，而且有時效 — 收到後請在幾分鐘內點掉。過期了就回到上一步重新建立／連接，會再寄一封。</p>
+              </div>
+            </li>
+            <li>
+              <p>點完連結後，畫面會跳回 ChatGPT。看到它列出公司雲腦的工具（search／capture），就代表成功了。</p>
+              <div class="callout">
+                <span class="label">小提醒</span>
+                <p>ChatGPT 比 Claude 不會主動去用工具。如果它沒自己查雲腦，直接明講：<em>「用 doT 公司雲腦搜尋我之前存的 ⋯⋯」</em>。用過一兩次它就抓到習慣了。</p>
+              </div>
             </li>
           </ol>
         </div>
